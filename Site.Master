@@ -41,7 +41,7 @@
 </head>
 <body class="skin-blue sidebar-mini sidebar-collapse">
     <form runat="server">
-        <asp:ScriptManager runat="server" EnableCdn="true">
+        <asp:ScriptManager runat="server">
             <Scripts>
                 <asp:ScriptReference Name="MsAjaxBundle" />
                 <asp:ScriptReference Name="jquery" />
