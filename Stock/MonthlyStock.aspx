@@ -45,7 +45,7 @@
             </div>
         </div>
         <div class="table-wrapper">
-            <asp:GridView ID="gvData" runat="server" CssClass="data-table" AutoGenerateColumns="false" EmptyDataText="No data." GridLines="None">
+            <asp:GridView ID="gvData" runat="server" EnableViewState="false" CssClass="data-table" AutoGenerateColumns="false" EmptyDataText="No data." GridLines="None">
                 <Columns>
                     <asp:TemplateField HeaderText="Period" ItemStyle-Width="80">
                         <ItemTemplate><span class="font-mono fw-600"><%# Eval("MonthLabel") %></span></ItemTemplate>

@@ -36,7 +36,7 @@
                 </div>
             </div>
             <div class="table-wrapper">
-                <asp:GridView ID="gvData" runat="server" CssClass="data-table" AutoGenerateColumns="false" EmptyDataText="No records." GridLines="None">
+                <asp:GridView ID="gvData" runat="server" EnableViewState="false" CssClass="data-table" AutoGenerateColumns="false" EmptyDataText="No records." GridLines="None">
                     <Columns>
                         <asp:TemplateField HeaderText="Output Date" ItemStyle-Width="120">
                             <ItemTemplate><span class="font-mono" style="font-size: 12.5px;"><%# Eval("OutputDate") != null ? ((System.DateTime)Eval("OutputDate")).ToString("dd/MM/yyyy") : "-" %></span></ItemTemplate>
