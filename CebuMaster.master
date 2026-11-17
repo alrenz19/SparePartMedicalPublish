@@ -10,15 +10,8 @@
     <%= QlyMain.Common.AssetHelper.Css("~/Content/css/bootstrap-icons.css") %>
     <%= QlyMain.Common.AssetHelper.Css("~/Content/font-awesome.min.css") %>
     <%= QlyMain.Common.AssetHelper.Css("~/Content/css/site.css") %>
-    <%-- Web fonts are added by script so they never block the page; the system font shows until they arrive (or if offline). --%>
-    <script>
-        (function () {
-            var l = document.createElement('link');
-            l.rel = 'stylesheet';
-            l.href = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Source+Sans+3:wght@300;400;600&family=IBM+Plex+Mono:wght@400;500&display=swap';
-            document.head.appendChild(l);
-        })();
-    </script>
+    <%-- Self-hosted: a slow or blocked Google Fonts link left every page here blank on the iPad, since Safari holds the first paint for it. --%>
+    <%= QlyMain.Common.AssetHelper.Css("~/Content/css/fonts.css") %>
     <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
     <asp:ContentPlaceHolder ID="Scripts" runat="server" />
 </head>

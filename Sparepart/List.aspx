@@ -546,7 +546,7 @@
                 window.invSaveDisc = function (button, partId) {
                     var v = button.parentNode.querySelector('input').value.trim();
                     if (!/^\d+$/.test(v)) { alert('Enter the actual counted quantity (0 or more).'); return; }
-                    post(partId, v);
+                    if (confirm('Record a discrepancy and set this part\'s stock to ' + v + '?')) post(partId, v);
                 };
             }());
         </script>

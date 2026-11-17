@@ -178,6 +178,7 @@
                                 <li><a href="~/Departments/List.aspx" runat="server"><i class="fa fa-circle-o"></i>Departments</a></li>
                                 <li><a href="~/UsersPage/List.aspx" runat="server"><i class="fa fa-user"></i>Accounts</a></li>
                                 <li><a href="~/MachineGroupPage/List.aspx" runat="server"><i class="fa fa-user"></i>Groups</a></li>
+                                <li><a href="~/ProcessPage/List.aspx" runat="server"><i class="fa fa-sitemap"></i>Processes</a></li>
                             </ul>
                         </li>
                         <% } %>
