@@ -267,6 +267,15 @@
             </span>
         </div>
 
+        <%-- Bulk delete bar: shown by JS while at least one row is ticked --%>
+        <div id="bulkBar" role="status" style="display: none; align-items: center; gap: 12px; padding: 8px 16px; background: #fef2f2; border-bottom: 1px solid #fecaca; font-size: 13px;">
+            <strong><span id="bulkCount">0</span> selected</strong>
+            <asp:Button ID="btnBulkDelete" runat="server" Text="Delete selected"
+                CssClass="btn btn-sm btn-danger" CausesValidation="false"
+                OnClick="BtnBulkDelete_Click" OnClientClick="return confirmBulkDelete();" />
+            <button type="button" class="btn btn-sm btn-default" onclick="clearSelection();">Clear</button>
+        </div>
+
         <div class="table-wrapper">
             <asp:GridView ID="gvParts" runat="server"
                 CssClass="data-table"
@@ -514,6 +523,21 @@
                     if (checkbox.checked && ids.indexOf(checkbox.value) === -1) ids.push(checkbox.value);
                     if (!checkbox.checked) ids = ids.filter(function (id) { return id !== checkbox.value; });
                     document.getElementById(hiddenId).value = ids.join(',');
+                    refreshBulkBar();
+                };
+                function refreshBulkBar() {
+                    var count = selectedIds().length;
+                    document.getElementById('bulkCount').textContent = count;
+                    document.getElementById('bulkBar').style.display = count ? 'flex' : 'none';
+                }
+                window.confirmBulkDelete = function () {
+                    return confirm('Delete ' + selectedIds().length + ' parts? They will be marked Inactive and their history is kept.');
+                };
+                window.clearSelection = function () {
+                    var boxes = document.querySelectorAll('#<%= gvParts.ClientID %> input[type=checkbox]');
+                    for (var i = 0; i < boxes.length; i++) boxes[i].checked = false;
+                    document.getElementById(hiddenId).value = '';
+                    refreshBulkBar();
                 };
                 window.toggleVisibleQrRows = function (checked) {
                     var checkboxes = document.querySelectorAll('.qr-select');
@@ -526,6 +550,7 @@
                 var checkboxes = document.querySelectorAll('.qr-select');
                 for (var i = 0; i < checkboxes.length; i++)
                     checkboxes[i].checked = ids.indexOf(checkboxes[i].value) !== -1;
+                refreshBulkBar();
             }());
 
             // Monthly inventory: posts PartID + actual qty ("" = Match) through btnSaveInventory
